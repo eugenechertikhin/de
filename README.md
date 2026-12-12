@@ -1,47 +1,30 @@
 # Developer Editor
 
-## Команды для работы с проектом
+## Development commands
 
 ```sh
-cargo xtask check          # форматирование, Clippy и тесты всего workspace
-cargo run                  # запуск редактора
-cargo xtask build --debug  # отладочная сборка
-cargo xtask build          # релизная сборка
-cargo xtask version        # версия workspace
+cargo xtask check          # Check formatting, run Clippy, and test the entire workspace
+cargo run                  # Launch the editor
+cargo xtask build --debug  # Build in debug mode
+cargo xtask build          # Build in release mode
+cargo xtask version        # Print the workspace version
 ```
 
-Бинарный файл `developer-editor` сохраняется в `target/debug` или `target/release`. Для другой платформы укажите `--target T` и установите соответствующий компилятор и линковщик.
-Команда `cargo xtask check windows` проверяет код для x86_64 MSVC. За пределами Windows нужен cargo-xwin.
-Упаковка, подпись и публикация пока не реализованы.
+Cargo writes the `developer-editor` binary to `target/debug` or `target/release`. To build for another platform, specify `--target T` and install the corresponding compiler and linker.
 
-## Графические ресурсы
+The `cargo xtask check windows` command checks the code for the x86_64 MSVC target. Running it outside Windows requires cargo-xwin.
 
-Исходник значка DE находится в `assets/icon.svg`. Приложение использует `assets/icon.png` для окна и Dock. Файлы `assets/icon.icns` и `assets/icon.ico` подготовлены для упаковки под macOS и Windows. Значок закрытия вкладки загружается из `assets/interface/close.svg` и окрашивается по теме интерфейса.
+Packaging, signing, and publishing are not yet implemented.
 
-## Устройство проекта
+## Project structure
 
-- `crates/app` — единственный исполняемый файл редактора, запуск и конфигурация.
-- `crates/ui` — окно на eframe с рендерером Glow, локализация, меню и боковые панели. Встроенное сохранение состояния eframe отключено.
-- `crates/project` — проекты, открытые файлы и история проектов.
-- `crates/editor` — вкладки, текстовые буферы и нумерация строк.
-- `crates/ui/src/tabs.rs` задаёт общую отрисовку вкладок редактора и нижней панели. Кнопка закрытия и индикаторы изменений доступны только у файлов.
-- `crates/bottom-panel` — нижняя панель с вкладками Log, Terminal и Ports.
-- `xtask` — отдельная утилита разработчика. Алиас задан в `.cargo/config.toml`.
-- `crates/ui/src/platform.rs` задаёт оформление внутренних панелей egui для каждой ОС. Рамкой окна управляет система. По умолчанию редактор следует системной теме и использует встроенные шрифты egui, если системные шрифты недоступны.
-- `crates/app/src/config.rs` отвечает за чтение и атомарную запись TOML. При первом запуске создаются `~/.de/config.toml`, `~/.de/theme.toml` и `~/.de/recent.toml`. В Windows каталог расположен в профиле пользователя.
-- `crates/app/src/instance.rs` принимает команду `show` через локальный сокет. Повторный запуск возвращает фокус первому окну.
-
-
-## Конфиг редактора
-
-Пример `recent.toml`
-
-```toml
-recent = ["/home/user/demo"]
-
-[[projects]]
-path = "/home/user/demo"
-files = ["src/main.rs"]
-windows = ["terminal"]
-```
-
+- `crates/app` builds the editor’s single executable and handles startup and configuration.
+- `crates/ui` manages the eframe window with the Glow renderer, localization, menus, and side panels. Built-in eframe persistence is disabled.
+- `crates/project` tracks projects, open files, and project history.
+- `crates/editor` manages tabs, text buffers, and line numbers.
+- `crates/ui/src/tabs.rs` renders tabs for both the editor and the bottom panel. Only file tabs have a close button and change indicators.
+- `crates/bottom-panel` provides the bottom panel with Log, Terminal, and Ports tabs.
+- `xtask` is a standalone development tool. Its Cargo alias is defined in `.cargo/config.toml`.
+- `crates/ui/src/platform.rs` styles the egui panels for each operating system. The OS manages the window frame. By default, the editor follows the system theme and falls back to egui’s built-in fonts when system fonts are unavailable.
+- `crates/app/src/config.rs` reads TOML files and writes them atomically. On first launch, the editor creates `~/.de/config.toml`, `~/.de/theme.toml`, and `~/.de/recent.toml`. On Windows, the directory is in the user profile.
+- `crates/app/src/instance.rs` receives the `show` command over a local socket. Launching the editor again brings the first window back into focus.
