@@ -1,0 +1,98 @@
+[window]
+font_size = 13.0
+
+[editor]
+font_size = 13.0
+
+[explorer]
+font_size = 12.5
+section_font_size = 11.5
+title_font_size = 13.5
+
+[light.window]
+background = "#F2F2F4"
+text = "#000000"
+muted = "#62636A"
+separator = "#DCDDE0"
+accent = "#007AFF"
+selection = "#007AFF38"
+hover = "#E5E5E7"
+
+[light.editor]
+background = "#FFFFFF"
+text = "#000000"
+line_numbers = "#62636A"
+separator = "#DCDDE0"
+selection = "#007AFF38"
+cursor = "#007AFF"
+
+[light.explorer]
+background = "#F8F8F8"
+text = "#000000"
+active_project = "#E8E8E8"
+active_file = "#F0F0F0"
+button = "#000000"
+button_text = "#FFFFFF"
+
+[light.tabs]
+background = "#F2F2F4"
+active = "#F8F8F8"
+text = "#62636A"
+active_text = "#000000"
+indicator = "#000000"
+separator = "#DCDDE0"
+
+[light.panels]
+bottom = "#F8F8F8"
+right = "#F2F2F4"
+icons = "#62636A"
+
+[light.menu]
+background = "#F8F8F8"
+text = "#000000"
+button = "#E5E5E7"
+hover = "#DCDDE0"
+
+[dark.window]
+background = "#29292C"
+text = "#EEEEEF"
+muted = "#B4B5BC"
+separator = "#393A3E"
+accent = "#0A84FF"
+selection = "#0A84FF61"
+hover = "#393A3D"
+
+[dark.editor]
+background = "#1C1D20"
+text = "#EEEEEF"
+line_numbers = "#B4B5BC"
+separator = "#393A3E"
+selection = "#0A84FF61"
+cursor = "#0A84FF"
+
+[dark.explorer]
+background = "#1C1D20"
+text = "#EEEEEF"
+active_project = "#383838"
+active_file = "#404040"
+button = "#FFFFFF"
+button_text = "#000000"
+
+[dark.tabs]
+background = "#29292C"
+active = "#1C1D20"
+text = "#B4B5BC"
+active_text = "#EEEEEF"
+indicator = "#EEEEEF"
+separator = "#393A3E"
+
+[dark.panels]
+bottom = "#1C1D20"
+right = "#29292C"
+icons = "#B4B5BC"
+
+[dark.menu]
+background = "#29292C"
+text = "#EEEEEF"
+button = "#393A3D"
+hover = "#48484B"

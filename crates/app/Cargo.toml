@@ -1,0 +1,19 @@
+[package]
+name = "developer-editor"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+eframe.workspace = true
+serde.workspace = true
+interprocess = "2.4"
+sys-locale = "0.3"
+tempfile = "3"
+toml = "0.8"
+ui = { path = "../ui" }
+project = { path = "../project" }
+editor = { path = "../editor" }
+bottom-panel = { path = "../bottom-panel" }
+rfd = { version = "0.18", default-features = false, features = ["xdg-portal"] }

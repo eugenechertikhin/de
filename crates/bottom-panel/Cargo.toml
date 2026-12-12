@@ -1,0 +1,11 @@
+[package]
+name = "bottom-panel"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+egui.workspace = true
+ui = { path = "../ui" }
+serde.workspace = true

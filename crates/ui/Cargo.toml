@@ -1,0 +1,17 @@
+[package]
+name = "ui"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+eframe.workspace = true
+serde.workspace = true
+project = { path = "../project" }
+egui_extras = { version = "0.37", default-features = false, features = ["svg"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+objc2-app-kit = { version = "0.3", default-features = false, features = ["NSApplication", "NSMenu", "NSMenuItem", "NSImage", "NSEvent", "NSCell"] }
+objc2-foundation = { version = "0.3", default-features = false, features = ["NSString", "NSData"] }

@@ -1,0 +1,18 @@
+[workspace]
+resolver = "3"
+members = ["crates/app", "crates/ui", "crates/project", "crates/editor", "crates/bottom-panel", "xtask"]
+default-members = ["crates/app"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+
+[workspace.dependencies]
+eframe = { version = "0.37", default-features = false, features = ["default_fonts", "glow", "wayland", "x11"] }
+egui = { version = "0.37", default-features = false }
+serde = { version = "1", features = ["derive"] }
+
+[profile.release]
+strip = true
+lto = "thin"
