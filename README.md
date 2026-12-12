@@ -1,2 +1,1 @@
-# pe
-Programmer Editor
+# Developer Editor
